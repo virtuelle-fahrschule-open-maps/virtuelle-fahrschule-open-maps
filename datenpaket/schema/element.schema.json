@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/virtuelle-fahrschule-open-maps/open-maps/datenpaket/schema/element.schema.json",
+  "title": "Element des engine-neutralen Bauplans (Entwurf 0.1)",
+  "description": "Eigenschaften eines Features in elemente/<gruppe>.geojson. Geometrie in EPSG:25832 (UTM 32N), Hoehen in m ueber NHN. Siehe docs/DATENPAKET.md.",
+  "type": "object",
+  "required": ["id", "gruppe", "art", "status", "quellen", "quellen_zahl", "widerspruch", "anschluss"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}[0-9]{3,}$",
+      "description": "Kuerzel plus laufende Nummer, im ganzen Paket eindeutig (nicht nur je Gruppe)."
+    },
+    "gruppe": {
+      "enum": ["verkehr", "ausstattung", "bauten"]
+    },
+    "art": { "type": "string", "minLength": 1 },
+    "unterart": { "type": "string" },
+    "status": {
+      "enum": ["uebereinstimmend", "gesperrt", "wartet_beleg", "entfaellt"],
+      "description": "uebereinstimmend = darf gebaut werden. gesperrt = wird nicht gebaut, bis belegt (Ursache und Loesungsweg Pflicht). wartet_beleg = ein erreichbarer Beleg (z. B. Strassenbild an bekanntem Standpunkt) ist noch nicht ausgewertet. entfaellt = Element ist nicht vorhanden oder Fehlerkennung (Grund Pflicht)."
+    },
+    "belegstufe": {
+      "enum": ["A", "B", "C"],
+      "description": "Nur bei status uebereinstimmend. A = 2 unabhaengige Quellen, davon Strassenbild oder Messung, in Toleranz. B = Luftbild-Messung plus mindestens eine weitere Quelle, Art gleich, Lage aus Luftbild. C = bester Schnitt ohne Messung (z. B. OSM, Kataster, Regelwerk stimmen ueberein, Luftbild widerspricht nicht)."
+    },
+    "quellen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["quelle", "aussage"],
+        "properties": {
+          "quelle": {
+            "type": "string",
+            "description": "Nummer aus quellen/QUELLEN.md (z. B. Q03) oder Kurzname der Quelle."
+          },
+          "beleg": {
+            "type": "string",
+            "description": "Objekt-ID, Datei, Pixel- oder Koordinate, Bild-ID. Nur Verweis, nie das Bild selbst."
+          },
+          "aussage": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "quellen_zahl": { "type": "integer", "minimum": 0 },
+    "quellenabstand_m": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Gemessener Abstand der Quellen, wo die Lage verglichen wurde."
+    },
+    "widerspruch": { "type": "boolean" },
+    "widerspruch_text": { "type": "string" },
+    "anschluss": {
+      "type": "boolean",
+      "description": "true: Element laeuft ueber den Rand der Flaeche hinaus (Randstreifen fuer stetige Anschluesse)."
+    },
+    "grund": {
+      "type": "string",
+      "description": "Pflicht bei gesperrt, wartet_beleg und entfaellt: Ursache und, wo vorhanden, Loesungsweg."
+    },
+    "hoehe_m": { "type": "number" },
+    "breite_m": { "type": "number", "exclusiveMinimum": 0 },
+    "text": { "type": "string", "description": "Schildinhalt, Beschriftung." },
+    "bau": {
+      "type": "object",
+      "description": "Bauplan-Teil (Stufe S4). Engine-neutral: sagt WAS gebaut wird, nicht mit welchem Spiel-Format.",
+      "properties": {
+        "asset": {
+          "type": "string",
+          "description": "Kennung aus dem Asset-Register (z. B. de_zeichen_205), wenn ein fertiges Teil benutzt wird."
+        },
+        "flaeche": {
+          "type": "string",
+          "description": "Name der Flaeche im Mesh-Paket (flaechen/*.gltf), wenn das Element Teil einer Strassenflaeche ist."
+        },
+        "oberflaeche": {
+          "enum": ["asphalt", "beton", "pflaster", "kies", "gras", "erde", "markierung_weiss", "markierung_gelb", "markierung_rot", "sonstige"]
+        },
+        "anschluesse": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[A-Z]{2}[0-9]{3,}$" },
+          "description": "IDs der Elemente, an die Kante und Hoehe stetig anschliessen muessen (Soll: Hoehenunterschied hoechstens 0,02 m)."
+        },
+        "pruefung": {
+          "type": "array",
+          "items": { "enum": ["G5_hoehe", "G6_streifen", "G7_schild", "G8_gebaeude", "G9_bruecke", "G10_anschluss"] },
+          "description": "Gates, die dieses Element nach dem Bau bestehen muss."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "uebereinstimmend" } } },
+      "then": { "required": ["belegstufe"] }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["gesperrt", "wartet_beleg", "entfaellt"] } } },
+      "then": { "required": ["grund"] }
+    },
+    {
+      "if": { "properties": { "widerspruch": { "const": true } } },
+      "then": { "required": ["widerspruch_text"] }
+    }
+  ]
+}

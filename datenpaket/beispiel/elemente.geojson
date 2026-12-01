@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "name": "elemente (synthetisches Beispiel, keine echten Messwerte)",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::25832" } },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "LineString", "coordinates": [[500000.0, 5500000.0, 100.00], [500050.0, 5500000.0, 100.40]] },
+      "properties": {
+        "id": "FB001", "gruppe": "verkehr", "art": "Fahrbahn", "unterart": "Einmuendung",
+        "status": "uebereinstimmend", "belegstufe": "B",
+        "quellen": [
+          { "quelle": "Q03", "beleg": "Luftbild, Profil 12", "aussage": "Asphaltkante 3,4 m links der Achse" },
+          { "quelle": "Q10", "beleg": "way 1", "aussage": "highway=residential, 2 Fahrstreifen" }
+        ],
+        "quellen_zahl": 2, "quellenabstand_m": 0.18, "widerspruch": false, "anschluss": true,
+        "breite_m": 6.8,
+        "bau": {
+          "flaeche": "strasse_001", "oberflaeche": "asphalt",
+          "anschluesse": ["FB002"], "pruefung": ["G5_hoehe", "G10_anschluss"]
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "LineString", "coordinates": [[500050.0, 5500000.0, 100.40], [500100.0, 5500000.0, 100.80]] },
+      "properties": {
+        "id": "FB002", "gruppe": "verkehr", "art": "Fahrbahn",
+        "status": "gesperrt", "grund": "Fahrbahnkante rechts nur eine Quelle (Luftbild), Quellenabstand nicht messbar; Loesungsweg: Handablesung im Luftbild alle 10 m",
+        "quellen": [ { "quelle": "Q03", "beleg": "Luftbild, Profil 1 bis 5", "aussage": "Kante links messbar, rechts unter Baumkrone" } ],
+        "quellen_zahl": 1, "widerspruch": false, "anschluss": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [500020.0, 5500004.0, 100.20] },
+      "properties": {
+        "id": "SC001", "gruppe": "ausstattung", "art": "Schild", "unterart": "Zeichen 205",
+        "status": "uebereinstimmend", "belegstufe": "C",
+        "quellen": [
+          { "quelle": "Q10", "beleg": "node 2", "aussage": "traffic_sign=DE:205" },
+          { "quelle": "Regelwerk", "beleg": "VwV-StVO zu Zeichen 205", "aussage": "Vorfahrt gewaehren an Einmuendung" }
+        ],
+        "quellen_zahl": 2, "widerspruch": false, "anschluss": false,
+        "text": "Vorfahrt gewaehren",
+        "bau": { "asset": "de_zeichen_205", "pruefung": ["G7_schild"] }
+      }
+    }
+  ]
+}

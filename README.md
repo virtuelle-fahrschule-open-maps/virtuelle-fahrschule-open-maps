@@ -32,7 +32,8 @@ Frühe Phase. Erste Musterfläche: Limburg-Offheim (Hessen), Gewerbegebiet an de
 | `quellen/` | Verzeichnis aller Datenquellen mit Abruf, Lizenz, Prüfsumme |
 | `werkzeuge/` | Skripte und Werkzeuge der Kette |
 | `skills/` | Arbeitsregeln und Fachwissen als wiederverwendbare Anleitungen |
-| `docs/` | Doku, Checklisten, Entscheidungen |
+| `docs/` | Doku, Checklisten, Entscheidungen (u. a. [Datenpaket](docs/DATENPAKET.md)) |
+| `datenpaket/` | Schema und Beispiel des engine-neutralen Bauplans |
 
 ## Mitmachen
 

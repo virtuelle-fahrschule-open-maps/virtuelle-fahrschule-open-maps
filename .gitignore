@@ -1,0 +1,18 @@
+# Rohdaten und Bauergebnisse liegen nie im Git (Nextcloud bzw. GitHub Releases/Zenodo), siehe quellen/QUELLEN.md
+rohdaten/
+daten/
+build/
+*.tif
+*.tiff
+*.jp2
+*.jpg.aux.xml
+*.laz
+*.las
+*.xyz
+*.gml
+*.ter
+*.pbf
+*.zip
+*.log
+__pycache__/
+.venv/

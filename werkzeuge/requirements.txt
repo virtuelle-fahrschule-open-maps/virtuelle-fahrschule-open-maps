@@ -1,0 +1,7 @@
+numpy>=2
+shapely>=2
+mapbox_earcut>=1.0
+jsonschema
+pytest
+# optional fuer die Gegenprobe mit fremdem Leser
+trimesh
